@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Find the best local web designers near you and request replies directly. Compare ratings, services, and response time." />
+      <meta name="keywords" content="Web Designer, Local Web Designers, Hire Designer, Website Design Services" />
+      <meta name="author" content="Localists" />
+      <title>Web Designer Matches - Localists</title>
+      <style>
+         :root {
+            --primary: #00aaff;
+            --highlight: #ff6c00;
+            --bg-light: #f5f9fa;
+            --text-dark: #222;
+            --gray: #999;
+            --gold: #f5c518;
+            --font: 'Arial', sans-serif;
+         }
+
+         * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font);
+         }
+
+         body {
+            background-color: white;
+            color: var(--text-dark);
+         }
+
+         header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px dashed #ccc;
+         }
+
+         .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--primary);
+         }
+
+         .requests {
+            font-size: 14px;
+         }
+
+         .main-section {
+            padding: 20px;
+         }
+
+         .main-section h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+         }
+
+         .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+         }
+
+         select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+         }
+
+         .recommend-banner {
+            background: #f0f8ff;
+            padding: 15px;
+            margin: 0 auto 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #0077c2;
+         }
+
+         .highlight-btn {
+            background-color: var(--highlight);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px auto;
+            display: block;
+         }
+
+         .card {
+            display: flex;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+         }
+
+         .card img {
+            width: 150px;
+            object-fit: cover;
+         }
+
+         .card-content {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+         }
+
+         .top-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+         }
+
+         .company-title {
+            font-family: Poppins;
+            font-weight: 600;
+            font-style: SemiBold;
+            font-size: 20px;
+            leading-trim: NONE;
+            line-height: 100%;
+            letter-spacing: 0%;
+            vertical-align: middle;
+         }
+
+         .location {
+            font-family: Poppins;
+            font-weight: 600;
+            font-style: SemiBold;
+            font-size: 10px;
+            leading-trim: NONE;
+            line-height: 100%;
+            letter-spacing: 0%;
+            vertical-align: middle;
+         }
+
+         .stars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            color: var(--gold);
+            font-size: 18px;
+         }
+
+         .tags {
+            margin: 10px 0;
+         }
+
+         .tags span {
+            background: #eee;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-right: 5px;
+         }
+
+         .description {
+            font-family: Poppins;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 12px;
+            leading-trim: NONE;
+            line-height: 100%;
+            letter-spacing: 0%;
+         }
+
+         .profile-link {
+            color: var(--primary);
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+         }
+
+         .quick-response {
+            background-color: #e0f7fa;
+            color: #007b8f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            width: fit-content;
+         }
+
+         .action-panel {
+            background-color: #e6f7ff;
+            padding: 15px;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+         }
+
+         .action-panel .check {
+            background: #00c853;
+            color: white;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-bottom: 15px;
+         }
+
+         .action-panel button {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+         }
+
+         .more-btn {
+            text-align: center;
+            margin: 20px 0;
+         }
+
+         .more-btn button {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+         }
+
+         @media (max-width: 768px) {
+            .card {
+               flex-direction: column;
+            }
+
+            .card img {
+               width: 100%;
+               height: auto;
+            }
+
+            .action-panel {
+               flex-direction: row;
+               justify-content: space-between;
+               gap: 15px;
+               padding: 10px;
+            }
+         }
+
+         .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-color: var(--primary);
+            transform: scale(1.01);
+         }
+
+         .highlight-btn:hover {
+            background-color: #e55b00;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+         }
+
+         .more-btn button:hover {
+            background-color: #005bb5;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+         }
+
+         .request-reply:hover {
+            background-color: #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+         }
+
+         .tags span:hover {
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+         }
+
+         .profile-link:hover {
+            text-decoration: underline;
+            color: var(--highlight);
+            transition: color 0.2s ease;
+         }
+
+         .quick-response:hover {
+            background-color: #b2ebf2;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+         }
+
+         .filters select:hover {
+            border-color: var(--primary);
+            cursor: pointer;
+         }
+
+         .action-panel .check:hover {
+            background-color: #009624;
+            color: white;
+            transition: 0.3s ease;
+            cursor: default;
+         }
+      </style>
+   </head>
+   <body>
+      <header>
+         <div class="logo">🌐 Localists</div>
+         <div class="requests">My requests Chander</div>
+      </header>
+      <div class="main-section">
+         <h1>Web Designer</h1>
+         <div class="filters">
+            <select>
+               <option>All ratings</option>
+            </select>
+            <select>
+               <option>All locations</option>
+            </select>
+            <select>
+               <option>All response times</option>
+            </select>
+            <span>5 matches</span>
+            <select>
+               <option>Sort by: best match</option>
+            </select>
+         </div>
+         <div class="recommend-banner"> Recommended: Request replies from your top <strong>5 matches</strong> to hear back faster </div>
+         <button class="highlight-btn">Request your best matches here</button>
+         <div class="card">
+            <img src=".\starlink_pvt_ltd.png" alt="Starlink profile">
+            <div class="card-content">
+               <div class="top-row">
+                  <div>
+                     <div class="company-title">✔ Starlink pvt. ltd</div>
+                     <div class="location">8.6 miles away</div>
+                  </div>
+                  <div class="stars">★★★★★ <span style="margin-left:5px; font-weight:bold; color:#000">125</span>
+                  </div>
+               </div>
+               <div class="tags">
+                  <span>Full website design</span>
+                  <span>Banner design</span>
+                  <span>New pages</span>
+               </div>
+               <div class="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+               <a class="profile-link" href="#">View Profile →</a>
+               <div class="quick-response">⚡ Quick to respond</div>
+            </div>
+            <div class="action-panel">
+               <div class="check">✓</div>
+               <button>Request reply</button>
+            </div>
+         </div>
+         <div class="card">
+            <img src=".\digital_web_pvt_ltd.png" alt="Digital web profile">
+            <div class="card-content">
+               <div class="top-row">
+                  <div>
+                     <div class="company-title">✔ Digtial web pvt. ltd</div>
+                     <div class="location">Multiple Locations</div>
+                  </div>
+                  <div class="stars">★★★★★ <span style="margin-left:5px; font-weight:bold; color:#000">124</span>
+                  </div>
+               </div>
+               <div class="tags">
+                  <span>Full website design</span>
+                  <span>Banner design</span>
+                  <span>New pages</span>
+               </div>
+               <div class="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+               <a class="profile-link" href="#">View Profile →</a>
+               <div class="quick-response">⚡ Quick to respond</div>
+            </div>
+            <div class="action-panel">
+               <div class="check">✓</div>
+               <button>Request reply</button>
+            </div>
+         </div>
+         <div class="card">
+            <img src=".\canva_pvt_ltd.png" alt="Canva profile">
+            <div class="card-content">
+               <div class="top-row">
+                  <div>
+                     <div class="company-title">✔ Canva pvt. ltd</div>
+                     <div class="location">5.6 miles away</div>
+                  </div>
+                  <div class="stars">★★★★★ <span style="margin-left:5px; font-weight:bold; color:#000">120</span>
+                  </div>
+               </div>
+               <div class="tags">
+                  <span>Full website design</span>
+                  <span>Banner design</span>
+                  <span>New pages</span>
+               </div>
+               <div class="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+               <a class="profile-link" href="#">View Profile →</a>
+               <div class="quick-response">⚡ Quick to respond</div>
+            </div>
+            <div class="action-panel">
+               <div class="check">✓</div>
+               <button>Request reply</button>
+            </div>
+         </div>
+         <div class="card">
+            <img src=".\bees_pvt_ltd.png" alt="Bees profile">
+            <div class="card-content">
+               <div class="top-row">
+                  <div>
+                     <div class="company-title">✔ Bees pvt. ltd</div>
+                     <div class="location">3.6 miles away</div>
+                  </div>
+                  <div class="stars">★★★★★ <span style="margin-left:5px; font-weight:bold; color:#000">121</span>
+                  </div>
+               </div>
+               <div class="tags">
+                  <span>Full website design</span>
+                  <span>Banner design</span>
+                  <span>New pages</span>
+               </div>
+               <div class="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+               <a class="profile-link" href="#">View Profile →</a>
+               <div class="quick-response">⚡ Quick to respond</div>
+            </div>
+            <div class="action-panel">
+               <div class="check">✓</div>
+               <button>Request reply</button>
+            </div>
+         </div>
+         <div class="card">
+            <img src=".\abc_pvt_ltd.png" alt="ABC profile">
+            <div class="card-content">
+               <div class="top-row">
+                  <div>
+                     <div class="company-title">✔ ABC pvt. ltd</div>
+                     <div class="location">Multiple Location</div>
+                  </div>
+                  <div class="stars">★★★★★ <span style="margin-left:5px; font-weight:bold; color:#000">126</span>
+                  </div>
+               </div>
+               <div class="tags">
+                  <span>Full website design</span>
+                  <span>Banner design</span>
+                  <span>New pages</span>
+               </div>
+               <div class="description">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</div>
+               <a class="profile-link" href="#">View Profile →</a>
+               <div class="quick-response">⚡ Quick to respond</div>
+            </div>
+            <div class="action-panel">
+               <div class="check">✓</div>
+               <button>Request reply</button>
+            </div>
+         </div>
+   </body>
+</html>
